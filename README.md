@@ -126,8 +126,7 @@ To mirror a separate 800x480 display instead of HDMI, add a virtual display to S
   uses the DMA block at `0x1f00118000`, the Synopsys DSI host (v1.31a) at `0x1f0011c000` and its configuration
   block at `0x1f00120000`. RP1 sees system RAM at `0x10_0000_0000` + physical address.
 - **Bring-up**, in the order Linux uses:
-  1. Panel power on, through the microcontroller at 0x45 (I2C reads there must be a register write with a stop,
-     then a separate read; a combined read returns 0).
+  1. Panel power on, through the microcontroller at 0x45.
   2. Bridge, LCD and touch resets released.
   3. DSI host and D-PHY: PLL at 720 MHz (72 x 50 MHz / 5), one lane.
   4. DPI clock: 30 MHz from the DSI byte clock (no RP1 PLL is touched).
